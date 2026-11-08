@@ -144,6 +144,8 @@ export const TAGGING_CATEGORIES = [
   { id: 'role_16', label: 'התאמה', labelEn: 'Adaptation', color: '#ab47bc' },
   { id: 'role_17', label: 'הגהה', labelEn: 'Emendation', color: '#5c6bc0' },
   { id: 'role_18', label: 'המשך', labelEn: 'Continuation', color: '#26a69a' },
+  { id: 'role_19', label: 'הצעה', labelEn: 'Proposal', color: '#9e9d24' },
+  { id: 'role_20', label: 'היסק או הסבר', labelEn: 'Inference or Explanation', color: '#7e57c2' },
   { id: 'role_28', label: 'שונות', labelEn: 'Miscellaneous', color: '#78909c' },
 ];
 
