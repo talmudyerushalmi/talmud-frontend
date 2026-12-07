@@ -47,8 +47,11 @@ export const setCommentsForModeration = (comments: iComment[]) => ({
 export const getPrivateComments = () => {
   return async function (dispatch: Dispatch, getState) {
     const { tractate, chapter, mishna } = getState().navigation.currentRoute;
-    const res = await tryAsyncWithLoadingState(dispatch, UsersService.getCommentsByUser(tractate, chapter, mishna));
-    dispatch(setPrivateComments(res.comments));
+    const res = await tryAsyncWithLoadingState(
+      dispatch,
+      UsersService.getCommentsByUser(tractate, chapter, mishna),
+    );
+    dispatch(setPrivateComments(res?.comments ?? []));
   };
 };
 
