@@ -36,6 +36,7 @@ export const auth = defineAuth({
         },
       },
       callbackUrls: [
+        'http://localhost:3001/',
         'http://localhost:3000/',
         'https://staging.dbqgq8bviptn7.amplifyapp.com/',
         'https://production.dbqgq8bviptn7.amplifyapp.com/',
@@ -44,6 +45,7 @@ export const auth = defineAuth({
         'https://talmudyerushalmi.com/',
       ],
       logoutUrls: [
+        'http://localhost:3001/',
         'http://localhost:3000/',
         'https://staging.dbqgq8bviptn7.amplifyapp.com/',
         'https://production.dbqgq8bviptn7.amplifyapp.com/',
