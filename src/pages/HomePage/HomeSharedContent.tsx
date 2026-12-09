@@ -71,6 +71,13 @@ const HomeSharedContent: React.FC = () => {
             <Typography
               sx={[
                 v.bodyTextSx,
+                { fontSize: { xs: '0.95rem', md: '1.15rem' }, mt: 0.25, textAlign: 'left' },
+              ]}>
+              בשיתוף עם: פרופ׳ מולי וידס, אוניברסיטת פרינסטון
+            </Typography>
+            <Typography
+              sx={[
+                v.bodyTextSx,
                 { fontSize: { xs: '0.85rem', md: '0.95rem' }, mt: 0.25, textAlign: 'left' },
               ]}>
               פיתוח אתר: ירון בר ואסף כורם
@@ -93,6 +100,13 @@ const HomeSharedContent: React.FC = () => {
                 { fontSize: { xs: '0.95rem', md: '1.15rem' }, mt: 0.25, textAlign: 'right' },
               ]}>
               Co-editor: Dr. Hillel Gershuni
+            </Typography>
+            <Typography
+              sx={[
+                v.bodyTextSx,
+                { fontSize: { xs: '0.95rem', md: '1.15rem' }, mt: 0.25, textAlign: 'right' },
+              ]}>
+              In collaboration with: Prof. Moulie Vidas, Princeton University
             </Typography>
             <Typography
               sx={[
