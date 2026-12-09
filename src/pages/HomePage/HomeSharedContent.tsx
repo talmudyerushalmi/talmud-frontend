@@ -1,12 +1,14 @@
 import React from 'react';
 import { Box, Container, Paper, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Contentful from '../../content/Contentful';
 import { getFuturisticHomeVisual } from './homeThemeConfig';
 import HomeTractateSelect from './HomeTractateSelect';
 
 /** Homepage copy and links — futuristic / tech styling only. */
 const HomeSharedContent: React.FC = () => {
+  const { t } = useTranslation();
   const v = getFuturisticHomeVisual();
 
   return (
@@ -69,6 +71,13 @@ const HomeSharedContent: React.FC = () => {
             <Typography
               sx={[
                 v.bodyTextSx,
+                { fontSize: { xs: '0.95rem', md: '1.15rem' }, mt: 0.25, textAlign: 'left' },
+              ]}>
+              בשיתוף עם: פרופ׳ מולי וידס, אוניברסיטת פרינסטון
+            </Typography>
+            <Typography
+              sx={[
+                v.bodyTextSx,
                 { fontSize: { xs: '0.85rem', md: '0.95rem' }, mt: 0.25, textAlign: 'left' },
               ]}>
               פיתוח אתר: ירון בר ואסף כורם
@@ -95,6 +104,13 @@ const HomeSharedContent: React.FC = () => {
             <Typography
               sx={[
                 v.bodyTextSx,
+                { fontSize: { xs: '0.95rem', md: '1.15rem' }, mt: 0.25, textAlign: 'right' },
+              ]}>
+              In collaboration with: Prof. Moulie Vidas, Princeton University
+            </Typography>
+            <Typography
+              sx={[
+                v.bodyTextSx,
                 { fontSize: { xs: '0.85rem', md: '0.95rem' }, mt: 0.25, textAlign: 'right' },
               ]}>
               Site development: Yaron Bar and Asaf Corem
@@ -116,10 +132,13 @@ const HomeSharedContent: React.FC = () => {
             mt: 1,
           }}>
           <Box component={Link} to="/talmud/yevamot/001/001" sx={v.tractatePrimarySx}>
-            מסכת יבמות
+            {t('Home tractate yevamot')}
           </Box>
           <Box component={Link} to="/talmud/gittin/001/001" sx={v.tractatePrimarySx}>
-            מסכת גיטין
+            {t('Home tractate gittin')}
+          </Box>
+          <Box component={Link} to="/talmud/qiddushin/001/001" sx={v.tractatePrimarySx}>
+            {t('Home tractate qiddushin')}
           </Box>
         </Box>
 
