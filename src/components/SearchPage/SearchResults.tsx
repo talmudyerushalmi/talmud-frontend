@@ -4,7 +4,9 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ISearchResult } from '../../store/reducers/searchReducer';
 import { hebrewMap } from '../../inc/utils';
-import { getTractate, getChapter, getMishna } from '../../inc/mishnaUtils';
+import { formatNumericId } from '../shared/ChooseMishna/NavigationDropdownStyles';
+import { getTractate, getChapter, getMishna, formatTractateNameEn } from '../../inc/mishnaUtils';
+import { useIsHebrew } from '../shared/ChooseMishna/navigationTypes';
 import {
   formatSplitPartName,
   formatUnifiedName,
@@ -22,6 +24,7 @@ interface SearchResultsProps {
 
 const SearchResults: FC<SearchResultsProps> = ({ isLoading, searchResults, queryText, allTractates }) => {
   const { t } = useTranslation();
+  const isHebrew = useIsHebrew();
   const navigate = useNavigate();
 
   if (isLoading) {
@@ -77,22 +80,36 @@ const SearchResults: FC<SearchResultsProps> = ({ isLoading, searchResults, query
         const chapter = getChapter(result);
         const mishna = getMishna(result);
         const tractateInfo = allTractates.find((item) => item.id === tractate);
-        const tractateTitle = tractateInfo?.title_heb || tractate;
+        const tractateTitle = isHebrew
+          ? (tractateInfo?.title_heb || tractate)
+          : formatTractateNameEn(tractate);
+        const chapterLabel = isHebrew
+          ? (hebrewMap.get(chapter) ?? chapter)
+          : formatNumericId(chapter);
 
         // Resolve the halacha's "real" label using the same override info the chapter
         // chooser uses. For splits we rely on `result.part` (stamped by the BE in
         // `decorateSearchResults`); for unifies we look up `unifiedWithAll` on the nav
         // entry — `getAllTractates` already runs through `overlayTractateNavList`.
+        // English uses the same numeric labels as the navigation dropdowns.
         let halachaLabel: string;
         if (result.part) {
-          halachaLabel = formatSplitPartName(mishna, result.part);
+          halachaLabel = isHebrew
+            ? formatSplitPartName(mishna, result.part)
+            : `${formatNumericId(mishna)}-${result.part}`;
         } else {
           const chapterInfo = tractateInfo?.chapters.find((c) => c.id === chapter);
           const mishnaInfo = chapterInfo?.mishnaiot.find((m) => m.mishna === mishna);
-          halachaLabel =
-            mishnaInfo?.unifiedWithAll && mishnaInfo.unifiedWithAll.length >= 2
-              ? formatUnifiedName(mishnaInfo.unifiedWithAll)
-              : (hebrewMap.get(mishna) ?? mishna);
+          const unified = mishnaInfo?.unifiedWithAll;
+          if (unified && unified.length >= 2) {
+            halachaLabel = isHebrew
+              ? formatUnifiedName(unified)
+              : unified.map(formatNumericId).join('-');
+          } else {
+            halachaLabel = isHebrew
+              ? (hebrewMap.get(mishna) ?? mishna)
+              : formatNumericId(mishna);
+          }
         }
 
         return (
@@ -145,7 +162,7 @@ const SearchResults: FC<SearchResultsProps> = ({ isLoading, searchResults, query
                   fontSize: 16,
                   fontWeight: 'bold',
                 }}>
-                {tractateTitle}, {hebrewMap.get(chapter)}, {halachaLabel}
+                {tractateTitle}, {chapterLabel}, {halachaLabel}
               </Typography>
               <Divider sx={{ my: 1 }} />
             </Box>

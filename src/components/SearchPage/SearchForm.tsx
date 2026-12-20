@@ -17,6 +17,8 @@ import SearchIcon from '@mui/icons-material/Search';
 import ClearIcon from '@mui/icons-material/Clear';
 import { iTractate } from '../../types/types';
 import { useTranslation } from 'react-i18next';
+import { useIsHebrew } from '../shared/ChooseMishna/navigationTypes';
+import { formatTractateNameEn } from '../../inc/mishnaUtils';
 
 interface SearchFormProps {
   initialQuery: string;
@@ -30,6 +32,7 @@ const SearchForm: FC<SearchFormProps> = ({ initialQuery, onSearch, isLoading, al
   const [searchInput, setSearchInput] = useState('');
   const [tractateFilter, setTractateFilter] = useState<string | null>(selectedTractate);
   const { t } = useTranslation();
+  const isHebrew = useIsHebrew();
 
   useEffect(() => {
     if (initialQuery) {
@@ -112,7 +115,7 @@ const SearchForm: FC<SearchFormProps> = ({ initialQuery, onSearch, isLoading, al
               <MenuItem value="all">{t('All tractates')}</MenuItem>
               {allTractates.map((tractate) => (
                 <MenuItem key={tractate.id} value={tractate.id}>
-                  {tractate.title_heb}
+                  {isHebrew ? tractate.title_heb : formatTractateNameEn(tractate.id)}
                 </MenuItem>
               ))}
             </Select>
