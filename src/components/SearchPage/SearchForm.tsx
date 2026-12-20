@@ -68,7 +68,7 @@ const SearchForm: FC<SearchFormProps> = ({ initialQuery, onSearch, isLoading, al
       }}>
       <Box sx={{ mb: 1 }}>
         <Typography variant="subtitle1" fontWeight="medium" sx={{ mb: 1 }}>
-          {t('Free search in the tractate')}
+          {tractateFilter ? t('Free search in the tractate') : t('Free search in all tractates')}
         </Typography>
 
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 1, mb: 1 }}>
@@ -103,12 +103,13 @@ const SearchForm: FC<SearchFormProps> = ({ initialQuery, onSearch, isLoading, al
             <InputLabel id="tractate-select-label">{t('Tractate')}</InputLabel>
             <Select
               labelId="tractate-select-label"
-              value={tractateFilter || ''}
+              value={tractateFilter || 'all'}
               label={t('Tractate')}
               onChange={handleTractateChange}
               sx={{
                 backgroundColor: 'white',
               }}>
+              <MenuItem value="all">{t('All tractates')}</MenuItem>
               {allTractates.map((tractate) => (
                 <MenuItem key={tractate.id} value={tractate.id}>
                   {tractate.title_heb}

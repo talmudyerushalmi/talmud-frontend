@@ -135,7 +135,9 @@ const ChooseMishnaBar = ({
             flexDirection: 'row-reverse',
           },
         }}>
-          <Box sx={{ 
+          <Box sx={{
+            flex: 1,
+            minWidth: 0,
             'html:lang(he) &': {
               marginRight: 0,
             },
