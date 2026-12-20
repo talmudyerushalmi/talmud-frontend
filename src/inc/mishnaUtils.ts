@@ -73,3 +73,15 @@ export function getMishna(data: GuidObject): string {
   // Mishna is the last part
   return parts[parts.length - 1] || '';
 }
+
+/**
+ * English display name for a tractate id. There is no stored English title —
+ * the rest of the UI (navigation, homepage) derives it the same way.
+ * `bava_qama` → `Bava Qama`.
+ */
+export function formatTractateNameEn(id: string): string {
+  return id
+    .split('_')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(' ');
+}

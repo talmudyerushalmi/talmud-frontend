@@ -92,6 +92,9 @@ i18n
           Manuscripts: 'כתבי יד',
           About: 'על אודות',
           'Free search in the tractate': 'חיפוש חופשי במסכת',
+          'Search all tractates': 'חפש בכל המסכתות',
+          'Free search in all tractates': 'חיפוש חופשי בכל המסכתות',
+          'All tractates': 'כל המסכתות',
 
           'Searching...': 'מחפש...',
           'No results found for': 'לא נמצאו תוצאות עבור',

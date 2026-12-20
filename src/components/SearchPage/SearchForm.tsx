@@ -17,6 +17,8 @@ import SearchIcon from '@mui/icons-material/Search';
 import ClearIcon from '@mui/icons-material/Clear';
 import { iTractate } from '../../types/types';
 import { useTranslation } from 'react-i18next';
+import { useIsHebrew } from '../shared/ChooseMishna/navigationTypes';
+import { formatTractateNameEn } from '../../inc/mishnaUtils';
 
 interface SearchFormProps {
   initialQuery: string;
@@ -30,6 +32,7 @@ const SearchForm: FC<SearchFormProps> = ({ initialQuery, onSearch, isLoading, al
   const [searchInput, setSearchInput] = useState('');
   const [tractateFilter, setTractateFilter] = useState<string | null>(selectedTractate);
   const { t } = useTranslation();
+  const isHebrew = useIsHebrew();
 
   useEffect(() => {
     if (initialQuery) {
@@ -68,7 +71,7 @@ const SearchForm: FC<SearchFormProps> = ({ initialQuery, onSearch, isLoading, al
       }}>
       <Box sx={{ mb: 1 }}>
         <Typography variant="subtitle1" fontWeight="medium" sx={{ mb: 1 }}>
-          {t('Free search in the tractate')}
+          {tractateFilter ? t('Free search in the tractate') : t('Free search in all tractates')}
         </Typography>
 
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 1, mb: 1 }}>
@@ -103,15 +106,16 @@ const SearchForm: FC<SearchFormProps> = ({ initialQuery, onSearch, isLoading, al
             <InputLabel id="tractate-select-label">{t('Tractate')}</InputLabel>
             <Select
               labelId="tractate-select-label"
-              value={tractateFilter || ''}
+              value={tractateFilter || 'all'}
               label={t('Tractate')}
               onChange={handleTractateChange}
               sx={{
                 backgroundColor: 'white',
               }}>
+              <MenuItem value="all">{t('All tractates')}</MenuItem>
               {allTractates.map((tractate) => (
                 <MenuItem key={tractate.id} value={tractate.id}>
-                  {tractate.title_heb}
+                  {isHebrew ? tractate.title_heb : formatTractateNameEn(tractate.id)}
                 </MenuItem>
               ))}
             </Select>

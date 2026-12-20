@@ -1,4 +1,4 @@
-import { Box, IconButton, InputAdornment, Paper, TextField } from '@mui/material';
+import { Box, Button, IconButton, InputAdornment, Paper, TextField } from '@mui/material';
 import { FC, useState } from 'react';
 import SearchIcon from '@mui/icons-material/Search';
 import { useTranslation } from 'react-i18next';
@@ -17,87 +17,121 @@ const SearchBar: FC<IProps> = () => {
   const tractate = currentMishna ? getTractate(currentMishna) : null;
   const navigate = useNavigate();
   const [searchValue, setSearchValue] = useState<string>('');
-  const handleSearch = () => {
-    if (searchValue) {
-      navigate(`/search?query=${objectToBase64({ text: searchValue, tractate: tractate })}`);
-    }
+  const goToSearch = (scope: string | null) => {
+    const text = searchValue.trim();
+    if (!text) return;
+    navigate(`/search?query=${objectToBase64({ text, tractate: scope })}`);
   };
 
   return (
-    <Paper
-      component="form"
-      className="search-bar-form"
-      onSubmit={(e) => {
-        e.preventDefault();
-        handleSearch();
-      }}
+    <Box
+      dir={isHebrew ? 'rtl' : 'ltr'}
       sx={{
-        p: '2px 4px',
         display: 'flex',
         alignItems: 'center',
-        width: { md: 450, xs: '100%' },
-        boxShadow: 'none',
+        gap: 1,
+        width: '100%',
+        flexWrap: { xs: 'wrap', sm: 'nowrap' },
         mb: 4,
         '@media print': {
           display: 'none',
         },
       }}>
-      <Box 
-        dir={isHebrew ? 'rtl' : 'ltr'} 
-        sx={{ 
-          flex: 1,
-          // Isolate from global RTL context for English
-          ...(!isHebrew && {
-            '& *': { direction: 'ltr' },
-          }),
+      <Paper
+        component="form"
+        className="search-bar-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          goToSearch(tractate);
+        }}
+        sx={{
+          p: '2px 4px',
+          display: 'flex',
+          alignItems: 'center',
+          flex: { sm: '1 1 auto' },
+          width: { xs: '100%', sm: 'auto' },
+          maxWidth: { sm: 450 },
+          minWidth: 0,
+          boxShadow: 'none',
+          mb: 0,
         }}>
-        <TextField
-          fullWidth
-          value={searchValue}
+        <Box
+          dir={isHebrew ? 'rtl' : 'ltr'}
           sx={{
-            '& .MuiInputBase-root': { p: 0 },
-            '& .MuiInputBase-input': {
-              textAlign: isHebrew ? 'left' : 'right',
-            },
+            flex: 1,
+            // Isolate from global RTL context for English
             ...(!isHebrew && {
-              '& .MuiInputLabel-root': { 
-                left: 'unset',
-                right: '30px', 
-                transformOrigin: 'top right',
-              },
-              '& .MuiOutlinedInput-notchedOutline legend': { 
-                marginLeft: 'auto',
-              },
+              '& *': { direction: 'ltr' },
             }),
-          }}
-          label={t('Free search in the tractate')}
-          size="small"
-          onChange={(e) => setSearchValue(e.target.value)}
-          InputLabelProps={{
-            shrink: searchValue ? true : false,
-          }}
-          InputProps={{
-            ...(isHebrew ? {
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton type="submit" aria-label="search">
-                    <SearchIcon />
-                  </IconButton>
-                </InputAdornment>
-              ),
-            } : {
-              startAdornment: (
-                <InputAdornment position="start">
-                  <IconButton type="submit" aria-label="search">
-                    <SearchIcon />
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }),
-          }}
-        />
-      </Box>
-    </Paper>
+          }}>
+          <TextField
+            fullWidth
+            value={searchValue}
+            sx={{
+              '& .MuiInputBase-root': { p: 0 },
+              '& .MuiInputBase-input': {
+                textAlign: isHebrew ? 'left' : 'right',
+              },
+              ...(!isHebrew && {
+                '& .MuiInputLabel-root': {
+                  left: 'unset',
+                  right: '30px',
+                  transformOrigin: 'top right',
+                },
+                '& .MuiOutlinedInput-notchedOutline legend': {
+                  marginLeft: 'auto',
+                },
+              }),
+            }}
+            label={t('Free search in the tractate')}
+            size="small"
+            onChange={(e) => setSearchValue(e.target.value)}
+            InputLabelProps={{
+              shrink: searchValue ? true : false,
+            }}
+            InputProps={{
+              ...(isHebrew
+                ? {
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconButton type="submit" aria-label="search">
+                          <SearchIcon />
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  }
+                : {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <IconButton type="submit" aria-label="search">
+                          <SearchIcon />
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  }),
+            }}
+          />
+        </Box>
+      </Paper>
+      <Button
+        type="button"
+        variant="outlined"
+        color="primary"
+        disabled={!searchValue.trim()}
+        onClick={() => goToSearch(null)}
+        sx={{
+          height: 40,
+          px: 2,
+          borderRadius: 1,
+          whiteSpace: 'nowrap',
+          fontWeight: 500,
+          textTransform: 'none',
+          flexShrink: 0,
+          width: { xs: '100%', sm: 'auto' },
+        }}>
+        {t('Search all tractates')}
+      </Button>
+    </Box>
   );
 };
 
